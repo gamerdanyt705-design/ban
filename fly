@@ -1,0 +1,54 @@
+-- Создаём фейковый экран бана
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+screenGui.ResetOnSpawn = false
+
+-- Фон
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Текст ошибки
+local errorText = Instance.new("TextLabel")
+errorText.Size = UDim2.new(0.6, 0, 0.4, 0)
+errorText.Position = UDim2.new(0.2, 0, 0.3, 0)
+errorText.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+errorText.TextColor3 = Color3.fromRGB(255, 50, 50)
+errorText.Font = Enum.Font.SourceSansBold
+errorText.TextSize = 24
+errorText.TextWrapped = true
+errorText.Text = [[
+⚠️ ОШИБКА ⚠️
+
+Ваш аккаунт был заблокирован
+
+Причина: Нарушение правил игры
+Код ошибки: 403_BANNED
+Длительность: НАВСЕГДА
+
+Обратитесь в поддержку Roblox
+]]
+errorText.Parent = frame
+
+-- Кнопка "ОК" (ничего не делает)
+local okButton = Instance.new("TextButton")
+okButton.Size = UDim2.new(0.2, 0, 0.08, 0)
+okButton.Position = UDim2.new(0.4, 0, 0.75, 0)
+okButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+okButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+okButton.Font = Enum.Font.SourceSansBold
+okButton.TextSize = 20
+okButton.Text = "ОК"
+okButton.Parent = frame
+
+-- При нажатии кнопка просто закрывает окно
+okButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- Блокируем управление персонажем
+player.Character:WaitForChild("Humanoid").WalkSpeed = 0
+player.Character.Humanoid.JumpPower = 0
