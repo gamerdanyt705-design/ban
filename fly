@@ -1,117 +1,122 @@
 local player = game.Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- Убираем стандартный GUI
+-- Отключаем все GUI
 game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
 
 -- Создаём ScreenGui
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "BanScreen"
+screenGui.Name = "RobloxBanScreen"
 screenGui.ResetOnSpawn = false
-screenGui.DisplayOrder = 10
+screenGui.IgnoreGuiInset = true
+screenGui.DisplayOrder = 999
 screenGui.Parent = playerGui
 
--- Затемнённый фон
+-- Серый фон
 local background = Instance.new("Frame")
 background.Size = UDim2.new(1, 0, 1, 0)
-background.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+background.BackgroundColor3 = Color3.fromRGB(232, 232, 232)
 background.BorderSizePixel = 0
 background.Parent = screenGui
 
--- Главное окно ошибки
-local errorFrame = Instance.new("Frame")
-errorFrame.Size = UDim2.new(0, 400, 0, 250)
-errorFrame.Position = UDim2.new(0.5, -200, 0.5, -125)
-errorFrame.BackgroundColor3 = Color3.fromRGB(57, 59, 61)
-errorFrame.BorderSizePixel = 0
-errorFrame.Parent = background
+-- Белое окно с тенью
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 190)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -95)
+mainFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = background
 
--- Закругление углов
-local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 8)
-corner.Parent = errorFrame
+-- Тень
+local shadow = Instance.new("ImageLabel")
+shadow.Size = UDim2.new(1, 30, 1, 30)
+shadow.Position = UDim2.new(0, -15, 0, -15)
+shadow.BackgroundTransparency = 1
+shadow.Image = "rbxasset://textures/ui/DropShadow.png"
+shadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+shadow.ImageTransparency = 0.5
+shadow.ScaleType = Enum.ScaleType.Slice
+shadow.SliceCenter = Rect.new(15, 15, 240, 240)
+shadow.ZIndex = 0
+shadow.Parent = mainFrame
 
--- Верхняя полоска (красная)
-local topBar = Instance.new("Frame")
-topBar.Size = UDim2.new(1, 0, 0, 8)
-topBar.BackgroundColor3 = Color3.fromRGB(229, 52, 52)
-topBar.BorderSizePixel = 0
-topBar.Parent = errorFrame
-
-local topCorner = Instance.new("UICorner")
-topCorner.CornerRadius = UDim.new(0, 8)
-topCorner.Parent = topBar
-
--- Иконка предупреждения
+-- Иконка предупреждения (оригинальная)
 local icon = Instance.new("ImageLabel")
-icon.Size = UDim2.new(0, 50, 0, 50)
-icon.Position = UDim2.new(0.5, -25, 0, 30)
+icon.Size = UDim2.new(0, 70, 0, 70)
+icon.Position = UDim2.new(0.5, -35, 0, 20)
 icon.BackgroundTransparency = 1
-icon.Image = "rbxasset://textures/ui/ErrorIcon.png"
-icon.Parent = errorFrame
+icon.Image = "rbxasset://textures/ui/ErrorIconSmall.png"
+icon.Parent = mainFrame
 
 -- Заголовок
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, -40, 0, 30)
-title.Position = UDim2.new(0, 20, 0, 90)
-title.BackgroundTransparency = 1
-title.Text = "Ваш аккаунт был заблокирован"
-title.Font = Enum.Font.GothamBold
-title.TextSize = 16
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.TextXAlignment = Enum.TextXAlignment.Center
-title.Parent = errorFrame
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -40, 0, 25)
+titleLabel.Position = UDim2.new(0, 20, 0, 95)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Your account has been banned"
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.TextSize = 18
+titleLabel.TextColor3 = Color3.fromRGB(57, 59, 61)
+titleLabel.TextXAlignment = Enum.TextXAlignment.Center
+titleLabel.Parent = mainFrame
 
--- Текст причины
-local reason = Instance.new("TextLabel")
-reason.Size = UDim2.new(1, -40, 0, 60)
-reason.Position = UDim2.new(0, 20, 0, 125)
-reason.BackgroundTransparency = 1
-reason.Text = "Причина: Нарушение правил сообщества\nМодератор: Roblox\nДлительность: Постоянно"
-reason.Font = Enum.Font.Gotham
-reason.TextSize = 13
-reason.TextColor3 = Color3.fromRGB(200, 200, 200)
-reason.TextWrapped = true
-reason.TextXAlignment = Enum.TextXAlignment.Center
-reason.TextYAlignment = Enum.TextYAlignment.Top
-reason.Parent = errorFrame
+-- Сообщение от модераторов
+local messageLabel = Instance.new("TextLabel")
+messageLabel.Size = UDim2.new(1, -40, 0, 30)
+messageLabel.Position = UDim2.new(0, 20, 0, 120)
+messageLabel.BackgroundTransparency = 1
+messageLabel.Text = "Moderator Note: Your account has been banned for PERMANENTLY"
+messageLabel.Font = Enum.Font.SourceSans
+messageLabel.TextSize = 14
+messageLabel.TextColor3 = Color3.fromRGB(96, 97, 98)
+messageLabel.TextWrapped = true
+messageLabel.TextXAlignment = Enum.TextXAlignment.Center
+messageLabel.Parent = mainFrame
 
--- Кнопка Leave
+-- Кнопка Leave (оригинальный стиль Roblox)
 local leaveButton = Instance.new("TextButton")
-leaveButton.Size = UDim2.new(0, 120, 0, 35)
-leaveButton.Position = UDim2.new(0.5, -60, 1, -50)
-leaveButton.BackgroundColor3 = Color3.fromRGB(0, 162, 255)
+leaveButton.Size = UDim2.new(0, 100, 0, 30)
+leaveButton.Position = UDim2.new(0.5, -50, 1, -40)
+leaveButton.BackgroundColor3 = Color3.fromRGB(2, 183, 87)
 leaveButton.BorderSizePixel = 0
 leaveButton.Text = "Leave"
-leaveButton.Font = Enum.Font.GothamBold
-leaveButton.TextSize = 14
+leaveButton.Font = Enum.Font.SourceSansBold
+leaveButton.TextSize = 16
 leaveButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-leaveButton.AutoButtonColor = true
-leaveButton.Parent = errorFrame
+leaveButton.AutoButtonColor = false
+leaveButton.Parent = mainFrame
 
+-- Закругление кнопки
 local buttonCorner = Instance.new("UICorner")
 buttonCorner.CornerRadius = UDim.new(0, 4)
 buttonCorner.Parent = leaveButton
 
--- Эффект наведения на кнопку
+-- Эффекты наведения (как в оригинале)
 leaveButton.MouseEnter:Connect(function()
-    leaveButton.BackgroundColor3 = Color3.fromRGB(30, 180, 255)
+    leaveButton.BackgroundColor3 = Color3.fromRGB(1, 162, 75)
 end)
 
 leaveButton.MouseLeave:Connect(function()
-    leaveButton.BackgroundColor3 = Color3.fromRGB(0, 162, 255)
+    leaveButton.BackgroundColor3 = Color3.fromRGB(2, 183, 87)
 end)
 
--- Действие при нажатии Leave (реально кикает из игры)
+-- Нажатие кнопки Leave
 leaveButton.MouseButton1Click:Connect(function()
-    player:Kick("Disconnected") -- Настоящий выход
+    leaveButton.BackgroundColor3 = Color3.fromRGB(1, 142, 65)
+    wait(0.1)
+    player:Kick("Banned")
 end)
 
 -- Блокируем персонажа
 if player.Character then
-    local humanoid = player.Character:FindFirstChild("Humanoid")
+    local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
     if humanoid then
         humanoid.WalkSpeed = 0
         humanoid.JumpPower = 0
+        humanoid.AutoRotate = false
     end
 end
+
+-- Блокируем камеру
+local camera = workspace.CurrentCamera
+camera.CameraType = Enum.CameraType.Scriptable
